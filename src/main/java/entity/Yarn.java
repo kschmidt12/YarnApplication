@@ -5,13 +5,17 @@ import org.hibernate.annotations.GenericGenerator;
 
 import java.util.HashSet;
 import java.util.Set;
+/**
+ * Represents a yarn entry in the user's yarn inventory.
+ * Each yarn belongs to a user and may be associated
+ * with multiple crochet projects.
+ *
+ * @author Katie Schmidt
+ */
 
 @Entity(name = "Yarn")
 @Table(name = "yarn_log")
 
-/**
- * main class for yarn
- */
 public class Yarn {
     @Id
     @GeneratedValue(strategy= GenerationType.AUTO, generator="native")
@@ -51,7 +55,7 @@ public class Yarn {
     }
     /**
      * constructor for brand name and yarn
-     * @param brandName the band name
+     * @param brandName the brand name
      * @param user the user
      */
     public Yarn(String brandName, User user) {
@@ -201,7 +205,6 @@ public class Yarn {
                 ", yarnSize='" + yarnSize + '\'' +
                 ", hookSize='" + hookSize + '\'' +
                 ", boughtFrom='" + boughtFrom + '\'' +
-                ", user=" + user +
                 '}';
     }
 
