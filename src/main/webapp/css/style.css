@@ -1,0 +1,330 @@
+:root {
+  --eucalyptus: #7DAA98;
+  --dark-green: #4B7968;
+  --light-green: #DCE9E3;
+  --background: #F4F4F2;
+  --white: #FFFFFF;
+  --border: #D8D8D8;
+  --text: #30453C;
+}
+
+body {
+  background-color: var(--light-green);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Lora', serif;
+  color: var(--dark-green);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--dark-green);
+  border-color: var(--dark-green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background-color: #3B6354;
+  border-color: #3B6354;
+}
+
+.btn-secondary {
+  background-color: var(--light-green);
+  border-color: var(--eucalyptus);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--eucalyptus);
+  border-color: var(--eucalyptus);
+  color: var(--text);
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.form-control, .form-select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--eucalyptus);
+  box-shadow: 0 0 0 3px rgba(125, 170, 152, 0.25);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Site Header */
+
+.site-header {
+  background-color: var(--dark-green);
+  padding: 20px 0;
+}
+
+.site-header h2 {
+  color: var(--white);
+  margin: 0;
+}
+
+/* Dashboard */
+
+.dashboard {
+  max-width: 1100px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.dashboard-welcome {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.dashboard-welcome p {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.dashboard-card {
+  background-color: var(--white);
+  border-radius: 18px;
+  padding: 30px;
+  text-align: center;
+  height: 100%;
+  box-shadow: 0 5px 15px rgba(48, 69, 60, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(48, 69, 60, 0.15);
+}
+
+.dashboard-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.dashboard-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.dashboard-card p {
+  margin-bottom: 25px;
+}
+
+.dashboard-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.dashboard-footer {
+  text-align: center;
+  font-style: italic;
+  color: var(--dark-green);
+  margin-top: 40px;
+}
+
+/* Site Header */
+
+.site-header {
+  background-color: var(--dark-green);
+  padding: 15px 0;
+  box-shadow: 0 3px 10px rgba(48, 69, 60, 0.15);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.site-brand {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.site-logo {
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Navigation */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.site-nav a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.site-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+}
+
+.site-nav i {
+  margin-right: 5px;
+}/* Landing Page */
+
+.landing-page {
+  min-height: 100vh;
+  background-color: var(--light-green);
+  background-image: url("../images/yarnBackground.svg");
+  background-repeat: repeat;
+  background-size: 320px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.landing-card {
+  background-color: var(--white);
+  border-radius: 24px;
+  padding: 45px;
+  width: 100%;
+  max-width: 550px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(48, 69, 60, 0.15);
+}
+
+/* Landing Page Branding */
+
+.landing-brand {
+  border-bottom: 1px solid var(--light-green);
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+}
+
+.landing-brand h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  color: var(--dark-green);
+}
+
+.landing-brand p {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--dark-green);
+  margin: 0;
+}
+
+.landing-welcome h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.landing-tagline {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark-green);
+}
+
+.landing-description {
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+/* Landing Page Features */
+
+.landing-features {
+  margin: 25px 0 30px;
+}
+
+.landing-feature {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+.landing-feature i {
+  background-color: var(--light-green);
+  color: var(--dark-green);
+  font-size: 1.4rem;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landing-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.1rem;
+}
+
+.landing-message {
+  font-size: 0.9rem;
+  color: var(--dark-green);
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.landing-page .dashboard-footer {
+  margin-top: 25px;
+}
+
+/* Mobile Landing Page */
+
+@media (max-width: 576px) {
+  .landing-card {
+    padding: 25px;
+  }
+
+  .landing-brand h1 {
+    font-size: 2.5rem;
+  }
+
+  .landing-brand p {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+  }
+
+  .landing-welcome h2 {
+    font-size: 1.5rem;
+  }
+}

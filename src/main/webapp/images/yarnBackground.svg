@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+
+    <defs>
+        <g id="yarn" fill="none" stroke="#7DAA98" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+            <circle cx="0" cy="0" r="40"></circle>
+
+            <path d="M-30 -25 Q0 -22 30 25
+                     M-38 -10 Q-5 -10 20 35
+                     M-38 7 Q-12 3 0 40
+                     M-15 -37 Q20 -22 39 0
+                     M-28 28 L10 -38
+                     M-12 38 L27 -28
+                     M8 39 L38 -8
+                     M30 25 Q55 50 62 22"></path>
+        </g>
+    </defs>
+
+    <g opacity="0.35">
+        <use href="#yarn" transform="translate(65 65) rotate(-20)"></use>
+        <use href="#yarn" transform="translate(235 210) rotate(25) scale(1.3)"></use>
+    </g>
+
+</svg>

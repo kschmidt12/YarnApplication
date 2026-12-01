@@ -1,14 +1,12 @@
-<%@include file="head.jsp"%>
 <%@include file="taglib.jsp"%>
-
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<!DOCTYPE html>
 <html>
-  <head>
-    <title>Yarn Stash</title>
-  </head>
+<%@include file="head.jsp"%>
+  <%@include file="header.jsp"%>
   <body>
   <div class="container-fluid">
-      <h2>Yarn Stash </h2>
       <a href="dashboard" class="btn btn-secondary mb-3">
               Back to The Stash</a>
       <a href="addYarn" class="btn btn-success mb-3">Add New Yarn</a>

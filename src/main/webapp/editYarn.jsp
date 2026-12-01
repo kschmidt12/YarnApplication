@@ -1,11 +1,11 @@
-<%@include file="head.jsp"%>
 <%@include file="taglib.jsp"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+
+<!DOCTYPE html>
 <html>
-  <head>
-    <title>Update Yarn</title>
-  </head>
+<%@include file="head.jsp"%>
   <body>
+  <%@include file="header.jsp"%>
     <form action="editYarn" method="post">
     <input type="hidden" name="id" value="${yarn.id}">
     <div class="mb-3">

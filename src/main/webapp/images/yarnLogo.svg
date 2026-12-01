@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 70">
+
+    <g fill="none" stroke="#DCE9E3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+        <circle cx="31" cy="36" r="22"></circle>
+
+        <path d="M13 23 Q31 23 48 49
+                 M10 32 Q28 30 42 55
+                 M12 42 Q25 38 33 58
+                 M24 15 Q43 22 52 37
+                 M15 49 L38 17
+                 M23 56 L46 23
+                 M34 58 L52 33
+                 M48 50 Q63 65 69 50 Q72 42 80 47"></path>
+
+        <path d="M25 29 L56 5 Q62 1 63 6 Q64 9 59 11"></path>
+
+    </g>
+
+    <text x="87" y="36" font-family="Georgia, serif" font-size="25" fill="#FFFFFF">Yarn Stash</text>
+
+    <text x="89" y="52" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.6" fill="#DCE9E3">STASH · CREATE · INSPIRE</text>
+
+</svg>

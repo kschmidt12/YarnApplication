@@ -1,4 +1,3 @@
-<%@include file="head.jsp"%>
 <html>
 <body>
 

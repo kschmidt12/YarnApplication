@@ -1,9 +1,11 @@
-<%@include file="head.jsp"%>
 <%@include file="taglib.jsp"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<!DOCTYPE html>
 <html>
+<%@include file="head.jsp"%>
 <body>
+<%@include file="header.jsp"%>
 
 <div class="container mt-4">
     <h2>Edit Project</h2>

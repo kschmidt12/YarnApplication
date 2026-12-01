@@ -1,13 +1,14 @@
-<%@include file="head.jsp"%>
 <%@include file="taglib.jsp"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<!DOCTYPE html>
 <html>
+<%@include file="head.jsp"%>
 <body>
+<%@include file="header.jsp"%>
 
 <div class="container-fluid mt-4">
     <h2>My Projects</h2>
-
     <a href="dashboard" class="btn btn-secondary mb-3">
         Back to The Stash
     </a>

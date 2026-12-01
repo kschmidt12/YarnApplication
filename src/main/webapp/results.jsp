@@ -1,7 +1,10 @@
-<%@include file="head.jsp"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<html><body>
+<!DOCTYPE html>
+<html>
+<%@include file="head.jsp"%>
+<body>
+<%@include file="header.jsp"%>
 <div class="container-fluid">
     <h2>Search Results: </h2>
    <table class ="table table-striped table-bordered">
