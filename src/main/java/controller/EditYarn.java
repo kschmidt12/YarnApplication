@@ -1,7 +1,8 @@
 package controller;
 
-import entity.User;
 import entity.Yarn;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
 
 import javax.servlet.ServletException;
@@ -12,14 +13,19 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-/**
- * Handles editing yarn in the logged-in user's stash.
- */
+
 @WebServlet(urlPatterns = {"/editYarn"})
 public class EditYarn extends HttpServlet {
+    private final Logger logger = LogManager.getLogger(this.getClass());
 
     /**
-     * Retrieves the existing yarn and displays the edit form.
+     * Retrieves the existing yarn and displays the edit form
+     * after verifying user authorization.
+     *
+     * @param req the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if a servlet error occurs
+     * @throws IOException if an input or output error occurs
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
@@ -36,7 +42,13 @@ public class EditYarn extends HttpServlet {
     }
 
     /**
-     * Updates an existing yarn record.
+     * Validates submitted yarn information and updates an
+     * existing yarn record belonging to the logged-in user.
+     *
+     * @param req the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if a servlet error occurs
+     * @throws IOException if an input or output error occurs
      */
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
@@ -63,7 +75,6 @@ public class EditYarn extends HttpServlet {
         yarn.setHookSize(hookSize);
         yarn.setBoughtFrom(boughtFrom);
 
-        // Save changes to the database
         GenericDao<Yarn> yarnDao = new GenericDao<>(Yarn.class);
         yarnDao.update(yarn);
 
@@ -73,6 +84,12 @@ public class EditYarn extends HttpServlet {
     /**
      * Retrieves yarn and verifies that it belongs
      * to the logged-in user.
+     *
+     * @param req the HTTP request containing the yarn ID
+     * @param resp the HTTP response
+     * @return the authorized yarn record, or null if validation
+     *         or authorization fails
+     * @throws IOException if an input or output error occurs
      */
     private Yarn getUserYarn(HttpServletRequest req, HttpServletResponse resp)
             throws IOException {
@@ -80,6 +97,7 @@ public class EditYarn extends HttpServlet {
         HttpSession session = req.getSession(false);
 
         if (session == null || session.getAttribute("userId") == null) {
+            logger.warn("Unauthenticated user attempted to edit yarn");
             resp.sendRedirect("index.jsp");
             return null;
         }
@@ -91,6 +109,7 @@ public class EditYarn extends HttpServlet {
         try {
             yarnId = Integer.parseInt(req.getParameter("id"));
         } catch (NumberFormatException e) {
+            logger.warn("Invalid yarn ID provided");
             resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return null;
         }
@@ -99,11 +118,14 @@ public class EditYarn extends HttpServlet {
         Yarn yarn = yarnDao.getById(yarnId);
 
         if (yarn == null) {
+            logger.warn("Yarn with ID {} was not found", yarnId);
             resp.sendError(HttpServletResponse.SC_NOT_FOUND);
             return null;
         }
 
         if (yarn.getUser().getId() != userId) {
+            logger.warn("User {} attempted to access unauthorized yarn ID {}",
+                    userId, yarnId);
             resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return null;
         }

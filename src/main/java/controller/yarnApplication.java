@@ -5,14 +5,24 @@ import javax.ws.rs.core.Application;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Configures the REST application and registers the yarn
+ * resource for API endpoints.
+ *
+ * @author Katie Schmidt
+ */
 @ApplicationPath("/api")
-
 public class yarnApplication extends Application {
 
+    /**
+     * Registers the resource classes used by the REST application.
+     *
+     * @return the set of registered REST resource classes
+     */
     @Override
     public Set<Class<?>> getClasses() {
-        HashSet h = new HashSet<Class<?>>();
-        h.add(yarnResource.class );
-        return h;
+        Set<Class<?>> classes = new HashSet<>();
+        classes.add(yarnResource.class);
+        return classes;
     }
 }

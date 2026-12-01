@@ -11,25 +11,22 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
-/*
-View yarn Servlet
- */
+
 @WebServlet(urlPatterns = {"/viewYarn"})
 public class ViewYarn extends HttpServlet {
+    private final Logger logger = LogManager.getLogger(this.getClass());
 
     /**
+     * Retrieves the authenticated user's yarn inventory and forwards
+     * the results to the yarn inventory JSP.
      *
-     * @param req   an {@link HttpServletRequest} object that
-     *                  contains the request the client has made
-     *                  of the servlet
-     *
-     * @param resp  an {@link HttpServletResponse} object that
-     *                  contains the response the servlet sends
-     *                  to the client
-     *
-     * @throws ServletException
-     * @throws IOException
+     * @param req the HTTP request
+     * @param resp the HTTP response
+     * @throws ServletException if a servlet error occurs
+     * @throws IOException if an input or output error occurs
      */
     @Override
     protected void doGet(HttpServletRequest req,
@@ -38,8 +35,8 @@ public class ViewYarn extends HttpServlet {
 
         String userName = (String) req.getSession().getAttribute("userName");
 
-        // Check if the user is logged in
         if (userName == null) {
+            logger.warn("Unauthenticated user attempted to access yarn inventory");
             resp.sendRedirect("index.jsp");
             return;
         }
@@ -48,6 +45,7 @@ public class ViewYarn extends HttpServlet {
         List<User> users = userDao.findByPropertyEqual("userName", userName);
 
         if (users.size() != 1) {
+            logger.warn("Unable to identify a unique user in the database");
             resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
