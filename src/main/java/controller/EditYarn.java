@@ -1,7 +1,7 @@
 package controller;
 
 import entity.Yarn;
-import entity.User;
+import util.AuthHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
@@ -11,7 +11,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
 
@@ -32,7 +31,7 @@ public class EditYarn extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Yarn yarn = getUserYarn(req, resp);
+        Yarn yarn = AuthHelper.getUserYarn(req, resp);
 
         if (yarn == null) {
             return;
@@ -55,7 +54,7 @@ public class EditYarn extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Yarn yarn = getUserYarn(req, resp);
+        Yarn yarn = AuthHelper.getUserYarn(req, resp);
 
         if (yarn == null) {
             return;
@@ -80,58 +79,5 @@ public class EditYarn extends HttpServlet {
         yarnDao.update(yarn);
 
         resp.sendRedirect("viewYarn");
-    }
-
-    /**
-     * Retrieves yarn and verifies that it belongs
-     * to the logged-in user.
-     *
-     * @param req the HTTP request containing the yarn ID
-     * @param resp the HTTP response
-     * @return the authorized yarn record, or null if validation
-     *         or authorization fails
-     * @throws IOException if an input or output error occurs
-     */
-    private Yarn getUserYarn(HttpServletRequest req, HttpServletResponse resp)
-            throws IOException {
-
-        HttpSession session = req.getSession(false);
-
-        if (session == null || session.getAttribute("user") == null) {
-            logger.warn("Unauthenticated user attempted to edit yarn");
-            resp.sendRedirect("index.jsp");
-            return null;
-        }
-
-        User user = (User) session.getAttribute("user");
-        int userId = user.getId();
-
-        int yarnId;
-
-        try {
-            yarnId = Integer.parseInt(req.getParameter("id"));
-        } catch (NumberFormatException e) {
-            logger.warn("Invalid yarn ID provided");
-            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
-            return null;
-        }
-
-        GenericDao<Yarn> yarnDao = new GenericDao<>(Yarn.class);
-        Yarn yarn = yarnDao.getById(yarnId);
-
-        if (yarn == null) {
-            logger.warn("Yarn with ID {} was not found", yarnId);
-            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
-            return null;
-        }
-
-        if (yarn.getUser().getId() != userId) {
-            logger.warn("User {} attempted to access unauthorized yarn ID {}",
-                    userId, yarnId);
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return null;
-        }
-
-        return yarn;
     }
 }

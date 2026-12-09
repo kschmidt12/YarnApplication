@@ -6,6 +6,7 @@ import entity.Yarn;
 import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import util.AuthHelper;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -42,8 +43,7 @@ public class AddProjects extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        User user = getLoggedInUser(req, resp);
-
+        User user = AuthHelper.getLoggedInUser(req, resp);
         if (user == null) {
             return;
         }
@@ -81,7 +81,7 @@ public class AddProjects extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        User user = getLoggedInUser(req, resp);
+        User user = AuthHelper.getLoggedInUser(req, resp);
 
         if (user == null) {
             return;
@@ -174,28 +174,5 @@ public class AddProjects extends HttpServlet {
                 user.getId(), selectedYarns.size());
 
         resp.sendRedirect("viewProject");
-    }
-    /**
-     * Retrieves the currently logged-in user from the session.
-     *
-     * @param req the HTTP request containing the user session
-     * @param resp the HTTP response
-     * @return the authenticated user, or null if authentication fails
-     * @throws IOException if an input or output error occurs
-     */
-    private User getLoggedInUser(HttpServletRequest req,
-                                 HttpServletResponse resp)
-            throws IOException {
-
-        HttpSession session = req.getSession(false);
-
-        if (session == null || session.getAttribute("user") == null) {
-            logger.warn("Unauthenticated user attempted to access add projects");
-
-            resp.sendRedirect("index.jsp");
-            return null;
-        }
-
-        return (User) session.getAttribute("user");
     }
 }

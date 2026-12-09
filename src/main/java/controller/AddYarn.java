@@ -5,6 +5,7 @@ import entity.Yarn;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
+import util.AuthHelper;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -61,15 +62,12 @@ public class AddYarn extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("user") == null) {
-            logger.warn("Unauthenticated user attempted to access add yarn");
-            resp.sendRedirect("index.jsp");
+        User user = AuthHelper.getLoggedInUser(req, resp);
+
+        if (user == null) {
             return;
         }
-
-        User user = (User) session.getAttribute("user");
 
         String brandName = req.getParameter("brandName");
         String color = req.getParameter("color");

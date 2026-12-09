@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import util.AuthHelper;
 
 
 @WebServlet(urlPatterns = {"/viewYarn"})
@@ -34,15 +35,11 @@ public class ViewYarn extends HttpServlet {
                          HttpServletResponse resp)
             throws ServletException, IOException {
 
-        HttpSession session = req.getSession(false);
+        User user = AuthHelper.getLoggedInUser(req, resp);
 
-        if (session == null || session.getAttribute("user") == null) {
-            logger.warn("Unauthenticated user attempted to access yarn inventory");
-            resp.sendRedirect("index.jsp");
+        if (user == null) {
             return;
         }
-
-        User user = (User) session.getAttribute("user");
 
         GenericDao<Yarn> yarnDao = new GenericDao<>(Yarn.class);
         List<Yarn> yarns = yarnDao.findByPropertyEqual("user", user);

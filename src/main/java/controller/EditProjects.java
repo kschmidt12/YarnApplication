@@ -6,6 +6,7 @@ import entity.User;
 import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import util.AuthHelper;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -40,7 +41,7 @@ public class EditProjects extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Project project = getUserProject(req, resp);
+        Project project = AuthHelper.getUserProject(req, resp);
 
         if (project == null) {
             return;
@@ -80,7 +81,7 @@ public class EditProjects extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Project project = getUserProject(req, resp);
+        Project project = AuthHelper.getUserProject(req, resp);
 
         if (project == null) {
             return;
@@ -177,55 +178,4 @@ public class EditProjects extends HttpServlet {
         resp.sendRedirect("viewProject");
     }
 
-    /**
-     * Retrieves a project and verifies that it belongs to
-     * the logged-in user.
-     *
-     * @param req the HTTP request containing the project ID
-     * @param resp the HTTP response
-     * @return the authorized project, or null if authentication,
-     *         validation, or authorization fails
-     * @throws IOException if an input or output error occurs
-     */
-    private Project getUserProject(HttpServletRequest req,
-                                   HttpServletResponse resp)
-            throws IOException {
-
-        HttpSession session = req.getSession(false);
-
-        if (session == null || session.getAttribute("user") == null) {
-            logger.warn("Unauthenticated user attempted to edit a project");
-
-            resp.sendRedirect("index.jsp");
-            return null;
-        }
-
-        User user = (User) session.getAttribute("user");
-        int userId = user.getId();
-
-        int projectId;
-
-        try {
-            projectId = Integer.parseInt(req.getParameter("id"));
-        } catch (NumberFormatException e) {
-            logger.warn("Invalid project ID submitted by user ID {}", userId);
-
-            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
-            return null;
-        }
-
-        GenericDao<Project> projectDao = new GenericDao<>(Project.class);
-        Project project = projectDao.getById(projectId);
-
-        // Verify project belongs to the logged-in user
-        if (project == null || project.getUser().getId() != userId) {
-            logger.warn("User ID {} attempted to access unavailable project ID {}",
-                    userId, projectId);
-
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return null;
-        }
-
-        return project;
-    }
 }
