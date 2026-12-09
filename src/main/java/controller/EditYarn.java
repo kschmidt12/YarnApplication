@@ -1,6 +1,7 @@
 package controller;
 
 import entity.Yarn;
+import entity.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
@@ -96,13 +97,14 @@ public class EditYarn extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to edit yarn");
             resp.sendRedirect("index.jsp");
             return null;
         }
 
-        int userId = (int) session.getAttribute("userId");
+        User user = (User) session.getAttribute("user");
+        int userId = user.getId();
 
         int yarnId;
 

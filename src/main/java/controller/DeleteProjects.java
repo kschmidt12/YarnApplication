@@ -1,6 +1,7 @@
 package controller;
 
 import entity.Project;
+import entity.User;
 import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,13 +35,14 @@ public class DeleteProjects extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to delete a project");
             resp.sendRedirect("index.jsp");
             return;
         }
 
-        int userId = (int) session.getAttribute("userId");
+        User user = (User) session.getAttribute("user");
+        int userId = user.getId();
 
         int projectId;
 
@@ -65,7 +67,7 @@ public class DeleteProjects extends HttpServlet {
 
         projectDao.delete(project);
 
-        logger.info("Project ID {} deleted by user ID {}", projectId, userId);
+        logger.info("Project ID {} deleted by user ID {}", projectId, user.getId());
 
         resp.sendRedirect("viewProject");
     }

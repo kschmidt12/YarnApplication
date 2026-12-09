@@ -39,7 +39,7 @@ public class AddYarn extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to access add yarn");
             resp.sendRedirect("index.jsp");
             return;
@@ -63,22 +63,13 @@ public class AddYarn extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to access add yarn");
             resp.sendRedirect("index.jsp");
             return;
         }
 
-        int userId = (int) session.getAttribute("userId");
-
-        GenericDao<User> userDao = new GenericDao<>(User.class);
-        User user = userDao.getById(userId);
-
-        if (user == null) {
-            logger.warn("User ID {} was not found in the database", userId);
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        User user = (User) session.getAttribute("user");
 
         String brandName = req.getParameter("brandName");
         String color = req.getParameter("color");

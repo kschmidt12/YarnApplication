@@ -1,6 +1,7 @@
 package controller;
 
 import entity.Yarn;
+import entity.User;
 import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -39,20 +40,21 @@ public class DeleteYarn extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to delete yarn");
             resp.sendRedirect("index.jsp");
             return;
         }
 
-        int userId = (int) session.getAttribute("userId");
+        User user = (User) session.getAttribute("user");
+        int userId = user.getId();
 
         int yarnId;
 
         try {
             yarnId = Integer.parseInt(req.getParameter("id"));
         } catch (NumberFormatException e) {
-            logger.warn("Invalid yarn ID submitted by user ID {}", userId);
+            logger.warn("Invalid yarn ID submitted by user ID {}", user.getId());
             resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }

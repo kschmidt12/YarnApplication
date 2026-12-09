@@ -140,15 +140,12 @@ public class FindProjects extends HttpServlet {
 
         req.setAttribute("yarns", yarns);
     }
-
     /**
-     * Retrieves the currently logged-in user from the database
-     * using the user ID stored in the session.
+     * Retrieves the currently logged-in user from the session.
      *
      * @param req the HTTP request containing the user session
      * @param resp the HTTP response
-     * @return the authenticated user, or null if authentication
-     *         or user verification fails
+     * @return the authenticated user, or null if authentication fails
      * @throws IOException if an input or output error occurs
      */
     private User getLoggedInUser(HttpServletRequest req,
@@ -157,25 +154,13 @@ public class FindProjects extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to search for patterns");
 
             resp.sendRedirect("index.jsp");
             return null;
         }
 
-        int userId = (int) session.getAttribute("userId");
-
-        GenericDao<User> userDao = new GenericDao<>(User.class);
-        User user = userDao.getById(userId);
-
-        if (user == null) {
-            logger.warn("User ID {} was not found in the database", userId);
-
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return null;
-        }
-
-        return user;
+        return (User) session.getAttribute("user");
     }
 }

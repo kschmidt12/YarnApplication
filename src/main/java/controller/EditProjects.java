@@ -2,6 +2,7 @@ package controller;
 
 import entity.Project;
 import entity.Yarn;
+import entity.User;
 import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -192,14 +193,15 @@ public class EditProjects extends HttpServlet {
 
         HttpSession session = req.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated user attempted to edit a project");
 
             resp.sendRedirect("index.jsp");
             return null;
         }
 
-        int userId = (int) session.getAttribute("userId");
+        User user = (User) session.getAttribute("user");
+        int userId = user.getId();
 
         int projectId;
 
