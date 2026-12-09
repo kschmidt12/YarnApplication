@@ -149,24 +149,20 @@ public class YarnResource {
      *
      * @return the authenticated user or null if authentication fails
      */
+    /**
+     * Retrieves the authenticated user from the current HTTP session.
+     *
+     * @return the authenticated user or null if authentication fails
+     */
     private User getLoggedInUser() {
 
         HttpSession session = request.getSession(false);
 
-        if (session == null || session.getAttribute("userId") == null) {
+        if (session == null || session.getAttribute("user") == null) {
             logger.warn("Unauthenticated request to yarn API");
             return null;
         }
 
-        int userId = (int) session.getAttribute("userId");
-
-        GenericDao<User> userDao = new GenericDao<>(User.class);
-        User user = userDao.getById(userId);
-
-        if (user == null) {
-            logger.warn("API request from unavailable user ID {}", userId);
-        }
-
-        return user;
+        return (User) session.getAttribute("user");
     }
 }
