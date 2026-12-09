@@ -93,4 +93,7 @@ class YarnDaoTest {
         assertEquals(1, yarn.size());
         assertEquals(1, yarn.get(0).getId());
     }
+
+    public static class ProjactDaoTest {
+    }
 }

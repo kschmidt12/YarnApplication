@@ -103,6 +103,7 @@ public class Auth extends HttpServlet implements PropertiesLoader {
             req.changeSessionId();
             req.getSession().setAttribute("userName", user.getUserName());
             req.getSession().setAttribute("userId", user.getId());
+            req.getSession().setAttribute("user", user);
 
             resp.sendRedirect("dashboard");
 
