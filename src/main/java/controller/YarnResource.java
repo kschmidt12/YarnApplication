@@ -27,7 +27,7 @@ import java.util.List;
  * @author Katie Schmidt
  */
 @Path("/yarn")
-public class yarnResource {
+public class YarnResource {
 
     private final GenericDao<Yarn> yarnDao = new GenericDao<>(Yarn.class);
     private final Logger logger = LogManager.getLogger(this.getClass());

@@ -12,7 +12,7 @@ import java.util.Set;
  * @author Katie Schmidt
  */
 @ApplicationPath("/api")
-public class yarnApplication extends Application {
+public class YarnApplication extends Application {
 
     /**
      * Registers the resource classes used by the REST application.
@@ -22,7 +22,7 @@ public class yarnApplication extends Application {
     @Override
     public Set<Class<?>> getClasses() {
         Set<Class<?>> classes = new HashSet<>();
-        classes.add(yarnResource.class);
+        classes.add(YarnResource.class);
         return classes;
     }
 }
