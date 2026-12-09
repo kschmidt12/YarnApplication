@@ -5,6 +5,7 @@ import util.AuthHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
+import util.YarnValidator;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -13,7 +14,13 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-
+/**
+ * Handles editing existing yarn records.
+ * Verifies user ownership and validates submitted yarn
+ * information before updating the database.
+ *
+ * @author Katie Schmidt
+ */
 @WebServlet(urlPatterns = {"/editYarn"})
 public class EditYarn extends HttpServlet {
     private final Logger logger = LogManager.getLogger(this.getClass());
@@ -67,6 +74,10 @@ public class EditYarn extends HttpServlet {
         String hookSize = req.getParameter("hookSize");
         String boughtFrom = req.getParameter("boughtFrom");
 
+        if (!YarnValidator.validateYarn(brandName, color,
+                String.valueOf(yarnAmount), yarnSize, hookSize, boughtFrom, resp)) {
+            return;
+        }
 
         yarn.setBrandName(brandName);
         yarn.setColor(color);

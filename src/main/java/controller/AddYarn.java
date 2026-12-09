@@ -6,6 +6,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import persistence.GenericDao;
 import util.AuthHelper;
+import util.YarnValidator;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -75,6 +76,11 @@ public class AddYarn extends HttpServlet {
         String yarnSize = req.getParameter("yarnSize");
         String hookSize = req.getParameter("hookSize");
         String boughtFrom = req.getParameter("boughtFrom");
+
+        if (!YarnValidator.validateYarn(brandName, color,
+                yarnAmount, yarnSize, hookSize, boughtFrom, resp)) {
+            return;
+        }
 
         Yarn yarn = new Yarn();
 
