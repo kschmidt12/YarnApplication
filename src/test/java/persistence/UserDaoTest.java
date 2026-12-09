@@ -9,12 +9,22 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests database operations for the User entity using GenericDao.
+ * Verifies CRUD operations, property searches, and cascading
+ * deletion of associated yarn records.
+ *
+ * @author Katie Schmidt
+ */
 public class UserDaoTest {
 
     GenericDao<Yarn> yarnDao;
     GenericDao<User> userDao;
 
-
+    /**
+     * Resets the test database and initializes the DAOs
+     * before each test to ensure consistent test data.
+     */
     @BeforeEach
     void setUp() {
 
@@ -24,18 +34,30 @@ public class UserDaoTest {
         userDao = new GenericDao<>(User.class);
     }
 
+    /**
+     * Verifies that all users are retrieved from the database.
+     */
     @Test
     void getAllUsers() {
         List<User> users = userDao.getAll();
         assertEquals(2, users.size());
     }
 
+    /**
+     * Verifies that a user can be retrieved by their ID
+     * and contains the expected name.
+     */
     @Test
     void getByIdUser() {
         User retrievedUser = userDao.getById(1);
         assertEquals("Katie Schmidt", retrievedUser.getName());
     }
 
+
+    /**
+     * Verifies that a user can be deleted and that associated
+     * yarn records are also removed from the database.
+     */
     @Test
     void deleteUser() {
 
@@ -52,6 +74,10 @@ public class UserDaoTest {
         assertNull(yarnDeleted);
     }
 
+    /**
+     * Verifies that a new user can be inserted into the
+     * database and successfully retrieved.
+     */
     @Test
     void insertUser() {
         User user = new User();
@@ -65,6 +91,10 @@ public class UserDaoTest {
         assertEquals("Harper Schmidt", newUser.getName());
     }
 
+    /**
+     * Verifies that changes to an existing user's username
+     * are successfully saved to the database.
+     */
     @Test
     void updateUser() {
         User retrievedUser = userDao.getById(1);
@@ -74,6 +104,10 @@ public class UserDaoTest {
         assertEquals("changedUsername", changedUser.getUserName());
     }
 
+    /**
+     * Verifies that a user can be retrieved by searching
+     * for a matching name.
+     */
     @Test
     void findByPropertyEqualUser() {
         List<User> user = userDao.findByPropertyEqual("name", "Katie Schmidt");
@@ -81,6 +115,10 @@ public class UserDaoTest {
         assertEquals(1, user.get(0).getId());
     }
 
+    /**
+     * Verifies that a user can be retrieved by searching
+     * for a matching name.
+     */
     @Test
     void testFindByPropertyEqualUser() {
         List<User> user = userDao.findByPropertyEqual("name", "Katie Schmidt");

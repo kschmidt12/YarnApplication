@@ -9,12 +9,22 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests database operations for the Yarn entity using GenericDao.
+ * Verifies CRUD operations, property searches, and the
+ * relationship between yarn and its associated user.
+ *
+ * @author Katie Schmidt
+ */
 class YarnDaoTest {
 
     GenericDao<Yarn> yarnDao;
     GenericDao<User> userDao;
 
-
+    /**
+     * Resets the test database and initializes the DAOs
+     * before each test to ensure consistent test data.
+     */
     @BeforeEach
     void setUp() {
 
@@ -24,32 +34,45 @@ class YarnDaoTest {
         userDao = new GenericDao<>(User.class);
     }
 
-
+    /**
+     * Verifies that all yarn records are retrieved from the database.
+     */
     @Test
     void getAllYarn() {
         List<Yarn> yarns = yarnDao.getAll();
         assertEquals(2, yarns.size());
     }
 
+    /**
+     * Verifies that yarn can be retrieved by its ID
+     * and contains the expected brand name.
+     */
     @Test
     void getByIdYarn() {
         Yarn retrievedYarn = yarnDao.getById(1);
         assertEquals("Lions Brand", retrievedYarn.getBrandName());
     }
 
+    /**
+     * Verifies that a yarn record can be deleted without
+     * deleting its associated user.
+     */
     @Test
     void deleteYarn() {
-        Yarn yarn = new Yarn();
         Yarn retrievedYarn = yarnDao.getById(1);
 
         yarnDao.delete(retrievedYarn);
-        Yarn deletedYarn = yarnDao.getById(yarn.getId());
+
+        Yarn deletedYarn = yarnDao.getById(retrievedYarn.getId());
         assertNull(deletedYarn);
 
         assertNotNull(userDao.getById(1));
     }
 
-
+    /**
+     * Verifies that a new yarn record can be inserted
+     * and correctly associated with an existing user.
+     */
     @Test
     void insertYarn() {
         User user = userDao.getById(1);
@@ -70,6 +93,10 @@ class YarnDaoTest {
         assertEquals(user.getId(), newYarn.getUser().getId());
     }
 
+    /**
+     * Verifies that changes to an existing yarn's color
+     * are successfully saved to the database.
+     */
     @Test
     void updateYarn() {
         Yarn retrievedYarn = yarnDao.getById(1);
@@ -79,21 +106,16 @@ class YarnDaoTest {
         assertEquals("green", changedYarn.getColor());
     }
 
+    /**
+     * Verifies that yarn can be retrieved by searching
+     * for a matching color.
+     */
     @Test
-    void findByPropertEqualYarn() {
+    void findByPropertyEqualYarn() {
         List<Yarn> yarn = yarnDao.findByPropertyEqual("color", "purple");
         assertEquals(1, yarn.size());
         assertEquals(1, yarn.get(0).getId());
     }
 
 
-    @Test
-    void testFindByPropertyEqualYarn() {
-        List<Yarn> yarn = yarnDao.findByPropertyEqual("color", "purple");
-        assertEquals(1, yarn.size());
-        assertEquals(1, yarn.get(0).getId());
-    }
-
-    public static class ProjactDaoTest {
-    }
 }
