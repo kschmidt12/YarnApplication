@@ -135,17 +135,30 @@ Test coverage includes:
 
 The test database is reset before each DAO test to maintain consistent and repeatable results.
 
+## Documentation
+
+- [Generated JavaDoc](javadoc/index.html)
+- [Minimum Viable Product](MVP.md)
+
 ## Security and Error Handling
 
 The application uses reusable authentication and ownership verification methods to protect user-specific data.
 
-Server-side validation prevents invalid yarn information from being saved to the database. Custom error pages provide user-friendly messages for invalid requests, unauthorized access, missing resources, and unexpected server errors.
+Reusable server-side validation classes validate yarn and project information before it is saved to the database.
+
+Authentication and ownership verification are centralized to reduce duplicate code and protect user-specific records.
+
+Custom error pages provide user-friendly messages for invalid requests, unauthorized access, missing resources, and unexpected server errors.
 
 Application credentials and API keys are managed separately from the source code.
 
 ## Application Screenshots
 
 *Screenshots of the completed application will be added here.*
+
+## Live Application
+
+*Link to the deployed AWS application will be added here.*
 
 ## Application Demonstration
 

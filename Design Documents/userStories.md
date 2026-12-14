@@ -30,8 +30,6 @@
 ## Remove yarn
 - User wants to delete yarn as they have used it to keep database up to date.
 
-## Update Password
-- User wants to be able to update password to protect yarn information. 
 
 ## Remove Projects
 - User wants to be able to delete projects if they made an error entering it or changed their mind. 
