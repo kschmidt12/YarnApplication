@@ -152,13 +152,24 @@ Custom error pages provide user-friendly messages for invalid requests, unauthor
 
 Application credentials and API keys are managed separately from the source code.
 
-## Application Screenshots
+### Welcome Page
+![Welcome Page](screenshots/HomePage.png)
 
-*Screenshots of the completed application will be added here.*
+### Dashboard
+![Dashboard](screenshots/Dashboard.png)
+
+### My Stash
+![My Stash](screenshots/Stash.png)
+
+### My Projects
+![My Projects](screenshots/Projects.png)
+
+### Find Projects
+![Find Patterns](screenshots/FindProjects.png)
 
 ## Live Application
 
-*Link to the deployed AWS application will be added here.*
+[Yarn Stash - Live Application](https://yarn-application-env.eba-mm3mg23t.us-east-2.elasticbeanstalk.com/)
 
 ## Application Demonstration
 

@@ -32,6 +32,10 @@ public class TavilyDao {
         String apiKey = System.getenv("TAVILY_API_KEY");
 
         if (apiKey == null || apiKey.isBlank()) {
+            apiKey = System.getProperty("TAVILY_API_KEY");
+        }
+
+        if (apiKey == null || apiKey.isBlank()) {
             logger.error("Tavily API key is missing");
             throw new IllegalStateException("Tavily API key is missing");
         }

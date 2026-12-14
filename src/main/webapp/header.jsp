@@ -20,6 +20,10 @@
             <a href="${pageContext.request.contextPath}/findProjects">
                 <i class="bi bi-search"></i> Find Patterns
             </a>
+
+            <a href="${pageContext.request.contextPath}/logOut">
+                <i class="bi bi-box-arrow-right"></i> Log Out
+            </a>
         </nav>
 
     </div>
