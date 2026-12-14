@@ -4,13 +4,11 @@ import java.util.List;
 import java.util.Map;
 
 import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.criteria.HibernateCriteriaBuilder;
 
@@ -50,13 +48,14 @@ public class GenericDao<T> {
     }
 
     /**
-     * Gets an entity by id
-     * @param id entity id to search by
-     * @return entity
+     * Gets an entity by its ID.
+     *
+     * @param id entity ID to search by
+     * @return the matching entity or null if not found
      */
-    public <T> T getById(int id) {
+    public T getById(int id) {
         Session session = getSession();
-        T entity = (T)session.get(type, id);
+        T entity = session.get(type, id);
         session.close();
         return entity;
     }
@@ -71,22 +70,24 @@ public class GenericDao<T> {
         Transaction transaction = session.beginTransaction();
         session.remove(entity);
         transaction.commit();
+        logger.debug("Deleted {} entity", type.getSimpleName());
         session.close();
     }
 
 
     /**
-     * Inserts the entity.
+     * Inserts the entity into the database.
      *
      * @param entity entity to be inserted
+     * @return the generated ID of the inserted entity
      */
     public int insert(T entity) {
         int id = 0;
         Session session = getSession();
         Transaction transaction = session.beginTransaction();
-        // TODO we are using a deprecated method here, is there a better way?
         id = (int)session.save(entity);
         transaction.commit();
+        logger.debug("Inserted {} with ID {}", type.getSimpleName(), id);
         session.close();
         return id;
     }
@@ -101,6 +102,7 @@ public class GenericDao<T> {
         Transaction transaction = session.beginTransaction();
         session.merge(entity);
         transaction.commit();
+        logger.debug("Updated {} entity", type.getSimpleName());
         session.close();
     }
 

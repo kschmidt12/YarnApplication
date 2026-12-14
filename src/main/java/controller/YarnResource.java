@@ -144,12 +144,6 @@ public class YarnResource {
     }
 
     /**
-     * Retrieves the authenticated user using the user ID
-     * stored in the current HTTP session.
-     *
-     * @return the authenticated user or null if authentication fails
-     */
-    /**
      * Retrieves the authenticated user from the current HTTP session.
      *
      * @return the authenticated user or null if authentication fails
