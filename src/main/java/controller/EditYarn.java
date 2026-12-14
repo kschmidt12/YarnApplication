@@ -88,7 +88,7 @@ public class EditYarn extends HttpServlet {
 
         GenericDao<Yarn> yarnDao = new GenericDao<>(Yarn.class);
         yarnDao.update(yarn);
-
+        logger.debug("Successfully updated yarn ID {}", yarn.getId());
         resp.sendRedirect("viewYarn");
     }
 }

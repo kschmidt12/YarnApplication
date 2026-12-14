@@ -7,6 +7,7 @@ import persistence.GenericDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import util.AuthHelper;
+import util.ProjectValidator;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -92,36 +93,16 @@ public class AddProjects extends HttpServlet {
         String progress = req.getParameter("progress");
         String patternUrl = req.getParameter("patternUrl");
 
-        // Validate project name
-        if (projectName == null || projectName.isBlank()) {
-            logger.warn("Missing project name submitted by user ID {}",
-                    user.getId());
-
-            resp.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                    "Project name is required");
+        // Validate submitted project information
+        if (!ProjectValidator.validateProject(
+                projectName, progress, patternUrl, resp)) {
             return;
         }
 
         projectName = projectName.trim();
 
-        // Validate pattern URL
-        if (patternUrl != null && !patternUrl.isBlank()) {
-            patternUrl = patternUrl.trim();
-
-            if (patternUrl.length() > 2048 ||
-                    !(patternUrl.startsWith("https://") ||
-                            patternUrl.startsWith("http://"))) {
-
-                logger.warn("Invalid pattern URL submitted by user ID {}",
-                        user.getId());
-
-                resp.sendError(HttpServletResponse.SC_BAD_REQUEST,
-                        "Invalid pattern URL");
-                return;
-            }
-        } else {
-            patternUrl = null;
-        }
+        patternUrl = (patternUrl == null || patternUrl.isBlank())
+                ? null : patternUrl.trim();
 
         Project project = new Project();
 
@@ -153,7 +134,9 @@ public class AddProjects extends HttpServlet {
 
                 Yarn yarn = yarnDao.getById(yarnId);
 
-                if (yarn == null || yarn.getUser().getId() != user.getId()) {
+                if (yarn == null || yarn.getUser() == null ||
+                        yarn.getUser().getId() != user.getId()) {
+
                     logger.warn("User ID {} attempted to associate unavailable yarn ID {}",
                             user.getId(), yarnId);
 

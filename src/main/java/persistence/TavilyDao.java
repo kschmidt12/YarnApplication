@@ -39,14 +39,14 @@ public class TavilyDao {
         String query = "free crochet patterns using weight " + yarnWeight + " yarn";
 
         Client client = ClientBuilder.newClient();
-        WebTarget target = client.target("https://api.tavily.com/search");
-        ObjectMapper mapper = new ObjectMapper();
-
-        String json = mapper.writeValueAsString(
-                Map.of("query", query, "max_results", 5)
-        );
 
         try {
+            WebTarget target = client.target("https://api.tavily.com/search");
+            ObjectMapper mapper = new ObjectMapper();
+
+            String json = mapper.writeValueAsString(
+                    Map.of("query", query, "max_results", 5)
+            );
             logger.debug("Searching Tavily for yarn weight {}", yarnWeight);
 
             String response = target.request(MediaType.APPLICATION_JSON)
