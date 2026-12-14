@@ -53,6 +53,7 @@ public class Database implements PropertiesLoader {
     }
   
     /** attempt to connect to the database
+     * @throws Exception if a database connection cannot be established
     */
     public void connect() throws Exception {
         if (connection != null)

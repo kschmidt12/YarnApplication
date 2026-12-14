@@ -16,6 +16,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import util.AuthHelper;
 
+/**
+ * Handles displaying an individual yarn record belonging
+ * to the logged-in user. Verifies yarn ownership before
+ * displaying the yarn details.
+ *
+ * @author Katie Schmidt
+ */
 
 @WebServlet(urlPatterns = {"/viewYarn"})
 public class ViewYarn extends HttpServlet {

@@ -42,14 +42,17 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Properties;
 import java.util.stream.Collectors;
-
+/**
+ * Handles user authentication through AWS Cognito.
+ * Processes the authentication response, validates tokens,
+ * and establishes the authenticated user's session.
+ *
+ * Inspired by: https://stackoverflow.com/questions/52144721/how-to-get-access-token-using-client-credentials-using-java-code
+ */
 
 @WebServlet(
         urlPatterns = {"/auth"}
 )
-/**
- * Inspired by: https://stackoverflow.com/questions/52144721/how-to-get-access-token-using-client-credentials-using-java-code
- */
 
 public class Auth extends HttpServlet implements PropertiesLoader {
     Properties properties;
@@ -75,8 +78,8 @@ public class Auth extends HttpServlet implements PropertiesLoader {
      * Gets the auth code from the request and exchanges it for a token containing user info.
      * @param req servlet request
      * @param resp servlet response
-     * @throws ServletException
-     * @throws IOException
+     * @throws ServletException if a servlet error occurs
+     * @throws IOException if an input or output error occurs
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)

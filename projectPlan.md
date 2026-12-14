@@ -63,13 +63,13 @@
 - [X] Create DeleteProject controller to remove projects.
 
 # Week 14
-- [ ] Create log out option 
-- [ ] Test all CRUD functionality for Yarn and Project.
-- [ ] Update ReadMe
-- [ ] Verify users can only view and modify their own records.
-- [ ] Test JSP navigation, form submissions, and validation.
-- [ ] Test application in production environment.
-- [ ] Finish any incomplete items from previous weeks.
+- [x] Create log out option 
+- [X] Test all CRUD functionality for Yarn and Project.
+- [X] Update ReadMe
+- [X] Verify users can only view and modify their own records.
+- [X] Test JSP navigation, form submissions, and validation.
+- [X] Test application in production environment.
+- [X] Finish any incomplete items from previous weeks.
 
 # Week 15/16
 - [ ] Create video demonstration and add to README.
