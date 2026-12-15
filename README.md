@@ -153,19 +153,19 @@ Custom error pages provide user-friendly messages for invalid requests, unauthor
 Application credentials and API keys are managed separately from the source code.
 
 ### Welcome Page
-![Welcome Page](screenshots/HomePage.png)
+![Welcome Page](Screenshots/HomePage.png)
 
 ### Dashboard
-![Dashboard](screenshots/Dashboard.png)
+![Dashboard](Screenshots/Dashboard.png)
 
 ### My Stash
-![My Stash](screenshots/Stash.png)
+![My Stash](Screenshots/Stash.png)
 
 ### My Projects
-![My Projects](screenshots/Projects.png)
+![My Projects](Screenshots/Projects.png)
 
 ### Find Projects
-![Find Patterns](screenshots/FindProjects.png)
+![Find Patterns](Screenshots/FindProjects.png)
 
 ## Live Application
 
