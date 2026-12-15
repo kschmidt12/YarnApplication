@@ -173,7 +173,7 @@ Application credentials and API keys are managed separately from the source code
 
 ## Application Demonstration
 
-*Link to the final application demonstration video will be added here.*
+https://docs.google.com/videos/d/1ppwYZtZg4w_3P-2vrRDexyctUiBeivwC9RA0Q4_R4Mo/play?usp=sharing
 
 ## Future Enhancements
 
